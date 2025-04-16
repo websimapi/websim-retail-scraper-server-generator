@@ -46,6 +46,4 @@ function generatePackageJson(config) {
     }, null, 2);
 }
 
-module.exports = {
-    generatePackageJson
-};
+export { generatePackageJson };

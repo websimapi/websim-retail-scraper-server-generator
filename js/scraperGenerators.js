@@ -1,7 +1,7 @@
 /**
  * Functions for generating retail website scrapers
  */
-const { generateScraperHeader, generateUserAgentSetup, generateRandomDelay } = require('./utils.js');
+import { generateScraperHeader, generateUserAgentSetup, generateRandomDelay } from './utils.js';
 
 // Generate the appropriate scraper code based on the target
 function generateScraperFile(target, config) {
@@ -131,6 +131,7 @@ module.exports = {
   getProductDetails,
   cleanup
 };`;
+
 }
 
 // Generate Walmart scraper code
@@ -241,6 +242,7 @@ module.exports = {
   getProductDetails,
   cleanup
 };`;
+
 }
 
 // Generate Amazon scraper code
@@ -358,39 +360,7 @@ module.exports = {
   getProductDetails,
   cleanup
 };`;
+
 }
 
-function generateScraperHeader(config, retailer) {
-    return `/**
- * ${retailer} Scraper
- * 
- * An ethical scraper for ${retailer} website using ${config.scrapingTech}.
- * This scraper respects website's rate limits and uses proper identification.
- */`;
-}
-
-function generateUserAgentSetup(config) {
-    if (config.useTransparentUserAgent) {
-        return `// Set transparent user agent
-    await page.setExtraHTTPHeaders({
-      'User-Agent': 'Retail-Scraper-Bot/1.0 (Educational/Personal Use; respectful scraping)',
-      'Accept-Language': 'en-US,en;q=0.9',
-      'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8'
-    });`;
-    }
-    return '// Transparent user agent disabled';
-}
-
-function generateRandomDelay(config) {
-    if (config.useRandomDelay) {
-        return `// Add random delay to mimic human behavior
-    const randomDelay = Math.floor(Math.random() * 2000) + 1000; // 1-3 seconds
-    console.log(\`Adding random delay of \${randomDelay}ms\`);
-    await page.waitForTimeout(randomDelay);`;
-    }
-    return '// Random delay disabled';
-}
-
-module.exports = {
-    generateScraperFile
-};
+export { generateScraperFile };

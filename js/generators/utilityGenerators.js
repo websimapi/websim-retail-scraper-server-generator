@@ -45,9 +45,10 @@ function setupCache(ttlMinutes = ${config.cachingMinutes}) {
   return cache;
 }
 
-module.exports = {
+export {
   setupCache
 };`;
+
 }
 
 /**
@@ -95,7 +96,7 @@ async function closeBrowser() {
   }
 }
 
-module.exports = {
+export {
   getBrowser,
   closeBrowser
 };`;
@@ -139,7 +140,7 @@ async function closeBrowser() {
   }
 }
 
-module.exports = {
+export {
   getBrowser,
   closeBrowser
 };`;
@@ -226,7 +227,7 @@ async function closeBrowser() {
   }
 }
 
-module.exports = {
+export {
   getBrowser,
   closeBrowser
 };`;
@@ -236,7 +237,7 @@ module.exports = {
     return browserCode;
 }
 
-module.exports = {
+export {
     generateCacheUtility,
     generateBrowserUtility
 };

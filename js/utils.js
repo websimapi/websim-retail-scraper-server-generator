@@ -77,3 +77,11 @@ function generateRandomDelay(config) {
     }
     return '// Random delay disabled';
 }
+
+export { 
+    generateServerCodePreview,
+    getEthicalMeasuresString,
+    generateScraperHeader,
+    generateUserAgentSetup,
+    generateRandomDelay
+};

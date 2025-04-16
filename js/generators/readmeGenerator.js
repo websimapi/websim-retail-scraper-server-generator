@@ -72,6 +72,4 @@ MIT
 `;
 }
 
-module.exports = {
-    generateReadme
-};
+export { generateReadme };
