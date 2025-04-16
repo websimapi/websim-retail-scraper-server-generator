@@ -1,7 +1,7 @@
 /**
  * Functions for generating retail website scrapers
  */
-import { generateScraperHeader, generateUserAgentSetup, generateRandomDelay } from './utils.js';
+import { generateScraperHeader, generateUserAgentSetup } from './utils.js';
 
 // Generate the appropriate scraper code based on the target
 function generateScraperFile(target, config) {
@@ -15,6 +15,17 @@ function generateScraperFile(target, config) {
         default:
             return `// Scraper for ${target} not implemented`;
     }
+}
+
+// Generate random delay code for scrapers
+function generateRandomDelay(config) {
+    if (config.useRandomDelay) {
+        return `// Add random delay to mimic human behavior
+    const randomDelay = Math.floor(Math.random() * 2000) + 1000; // 1-3 seconds
+    console.log(\`Adding random delay of \${randomDelay}ms\`);
+    await page.waitForTimeout(randomDelay);`;
+    }
+    return '// Random delay disabled';
 }
 
 // Generate HEB scraper code
@@ -38,7 +49,10 @@ async function searchProducts(query) {
     console.log(\`Searching HEB for: \${query}\`);
     await page.goto('https://www.heb.com/');
     
-    ${generateRandomDelay(config)}
+    ${config.useRandomDelay ? `// Add random delay to mimic human behavior
+    const randomDelay = Math.floor(Math.random() * 2000) + 1000; // 1-3 seconds
+    console.log(\`Adding random delay of \${randomDelay}ms\`);
+    await page.waitForTimeout(randomDelay);` : '// Random delay disabled'}
     
     // Wait for search input and enter query
     await page.waitForSelector('input[placeholder="Search"]');
@@ -48,7 +62,10 @@ async function searchProducts(query) {
     // Wait for product grid to appear
     await page.waitForSelector('.product-grid');
     
-    ${generateRandomDelay(config)}
+    ${config.useRandomDelay ? `// Add another random delay
+    const randomDelay2 = Math.floor(Math.random() * 2000) + 1000;
+    console.log(\`Adding random delay of \${randomDelay2}ms\`);
+    await page.waitForTimeout(randomDelay2);` : '// Random delay disabled'}
     
     // Extract product information
     const products = await page.evaluate(() => {
@@ -95,7 +112,10 @@ async function getProductDetails(id) {
     console.log(\`Getting HEB product details for ID: \${id}\`);
     await page.goto(\`https://www.heb.com/product/\${id}\`);
     
-    ${generateRandomDelay(config)}
+    ${config.useRandomDelay ? `// Add random delay to mimic human behavior
+    const randomDelay = Math.floor(Math.random() * 2000) + 1000; // 1-3 seconds
+    console.log(\`Adding random delay of \${randomDelay}ms\`);
+    await page.waitForTimeout(randomDelay);` : '// Random delay disabled'}
     
     // Extract product details
     const productDetails = await page.evaluate(() => {
@@ -155,7 +175,10 @@ async function searchProducts(query) {
     console.log(\`Searching Walmart for: \${query}\`);
     await page.goto('https://www.walmart.com/');
     
-    ${generateRandomDelay(config)}
+    ${config.useRandomDelay ? `// Add random delay to mimic human behavior
+    const randomDelay = Math.floor(Math.random() * 2000) + 1000; // 1-3 seconds
+    console.log(\`Adding random delay of \${randomDelay}ms\`);
+    await page.waitForTimeout(randomDelay);` : '// Random delay disabled'}
     
     // Wait for search input and enter query
     await page.waitForSelector('#global-search-input');
@@ -165,7 +188,10 @@ async function searchProducts(query) {
     // Wait for product grid to appear
     await page.waitForSelector('[data-stack-index="0"]');
     
-    ${generateRandomDelay(config)}
+    ${config.useRandomDelay ? `// Add another random delay
+    const randomDelay2 = Math.floor(Math.random() * 2000) + 1000;
+    console.log(\`Adding random delay of \${randomDelay2}ms\`);
+    await page.waitForTimeout(randomDelay2);` : '// Random delay disabled'}
     
     // Extract product information
     const products = await page.evaluate(() => {
@@ -206,7 +232,10 @@ async function getProductDetails(id) {
     console.log(\`Getting Walmart product details for ID: \${id}\`);
     await page.goto(\`https://www.walmart.com/ip/\${id}\`);
     
-    ${generateRandomDelay(config)}
+    ${config.useRandomDelay ? `// Add random delay to mimic human behavior
+    const randomDelay = Math.floor(Math.random() * 2000) + 1000; // 1-3 seconds
+    console.log(\`Adding random delay of \${randomDelay}ms\`);
+    await page.waitForTimeout(randomDelay);` : '// Random delay disabled'}
     
     // Extract product details
     const productDetails = await page.evaluate(() => {
@@ -266,7 +295,10 @@ async function searchProducts(query) {
     console.log(\`Searching Amazon for: \${query}\`);
     await page.goto('https://www.amazon.com/');
     
-    ${generateRandomDelay(config)}
+    ${config.useRandomDelay ? `// Add random delay to mimic human behavior
+    const randomDelay = Math.floor(Math.random() * 2000) + 1000; // 1-3 seconds
+    console.log(\`Adding random delay of \${randomDelay}ms\`);
+    await page.waitForTimeout(randomDelay);` : '// Random delay disabled'}
     
     // Wait for search input and enter query
     await page.waitForSelector('#twotabsearchtextbox');
@@ -276,7 +308,10 @@ async function searchProducts(query) {
     // Wait for search results to appear
     await page.waitForSelector('[data-component-type="s-search-result"]');
     
-    ${generateRandomDelay(config)}
+    ${config.useRandomDelay ? `// Add another random delay
+    const randomDelay2 = Math.floor(Math.random() * 2000) + 1000;
+    console.log(\`Adding random delay of \${randomDelay2}ms\`);
+    await page.waitForTimeout(randomDelay2);` : '// Random delay disabled'}
     
     // Extract product information
     const products = await page.evaluate(() => {
@@ -322,7 +357,10 @@ async function getProductDetails(id) {
     console.log(\`Getting Amazon product details for ID: \${id}\`);
     await page.goto(\`https://www.amazon.com/dp/\${id}\`);
     
-    ${generateRandomDelay(config)}
+    ${config.useRandomDelay ? `// Add random delay to mimic human behavior
+    const randomDelay = Math.floor(Math.random() * 2000) + 1000; // 1-3 seconds
+    console.log(\`Adding random delay of \${randomDelay}ms\`);
+    await page.waitForTimeout(randomDelay);` : '// Random delay disabled'}
     
     // Extract product details
     const productDetails = await page.evaluate(() => {
