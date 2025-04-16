@@ -31,6 +31,7 @@ function generatePackageJson(config) {
         "version": "1.0.0",
         "description": "Ethical retail website scraper server",
         "main": "server.js",
+        "type": "commonjs",
         "scripts": {
             "start": "node server.js",
             "test": "echo \"Error: no test specified\" && exit 1"

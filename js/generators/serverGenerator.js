@@ -11,6 +11,7 @@ function generateServerJs(config) {
     return `const express = require('express');
 const path = require('path');
 const { setupCache } = require('./utils/cache');
+const { closeBrowser } = require('./utils/browser');
 
 ${config.targets.map(target => `const ${target}Scraper = require('./scrapers/${target}');`).join('\n')}
 
@@ -140,9 +141,7 @@ app.listen(PORT, () => {
 process.on('SIGINT', async () => {
   console.log('Shutting down server...');
   // Close browser instances
-  await Promise.all([
-    ${config.targets.map(target => `${target}Scraper.cleanup()`).join(',\n    ')}
-  ]);
+  await closeBrowser();
   process.exit(0);
 });`;
 }

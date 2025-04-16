@@ -50,9 +50,9 @@ async function searchProducts(query) {
     await page.goto('https://www.heb.com/');
     
     ${config.useRandomDelay ? `// Add random delay to mimic human behavior
-    const randomDelay = Math.floor(Math.random() * 2000) + 1000; // 1-3 seconds
-    console.log(\`Adding random delay of \${randomDelay}ms\`);
-    await page.waitForTimeout(randomDelay);` : '// Random delay disabled'}
+    const randomDelay1 = Math.floor(Math.random() * 2000) + 1000; // 1-3 seconds
+    console.log(\`Adding random delay of \${randomDelay1}ms\`);
+    await page.waitForTimeout(randomDelay1);` : '// Random delay disabled'}
     
     // Wait for search input and enter query
     await page.waitForSelector('input[placeholder="Search"]');
