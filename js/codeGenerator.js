@@ -1,12 +1,18 @@
-// Root coordinator for code generation
-const { generatePackageJson } = require('./generators/packageGenerator');
-const { generateServerJs } = require('./generators/serverGenerator');
-const { generateReadme } = require('./generators/readmeGenerator');
-const { generateScraperFile } = require('./generators/scraperGenerator');
-const { generateCacheUtility, generateBrowserUtility } = require('./generators/utilityGenerator');
-const JSZip = require('jszip');
+/**
+ * Main code generator coordinator
+ * Delegates to specialized generator modules
+ */
 
-// Main function to generate the server package
+// Import specialized generators
+const { generatePackageJson } = require('./generators/packageGenerator.js');
+const { generateServerJs } = require('./generators/serverGenerator.js');
+const { generateReadme } = require('./generators/readmeGenerator.js');
+const { generateCacheUtility, generateBrowserUtility } = require('./generators/utilityGenerators.js');
+const { generateScraperFile } = require('./generators/scraperGenerator.js');
+
+/**
+ * Main function to generate the server package
+ */
 async function generateServerPackage(config) {
     const zip = new JSZip();
     
@@ -34,6 +40,5 @@ async function generateServerPackage(config) {
     return await zip.generateAsync({type: "blob"});
 }
 
-module.exports = {
-    generateServerPackage
-};
+// Export only what's needed
+module.exports = { generateServerPackage };

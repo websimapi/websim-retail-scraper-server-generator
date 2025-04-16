@@ -1,5 +1,12 @@
-// README.md generator module
+/**
+ * README.md generator
+ */
 
+/**
+ * Generate README.md content
+ * @param {Object} config - Configuration options
+ * @returns {string} - Generated README.md content
+ */
 function generateReadme(config) {
     return `# Retail Scraper Server
 
@@ -11,7 +18,7 @@ A Node.js server that ethically scrapes retail websites for product information.
 - Uses ${config.scrapingTech} for browser automation
 - Caches results for ${config.cachingMinutes} minutes to reduce load on target websites
 - ${config.useRateLimit ? 'Implements rate limiting (5s between requests)' : ''}
-- ${config.useTransparentUserAgent ? 'Uses transparent user agent' : ''}
+- ${config.useTransparentUserAgent ? 'Uses transparent user-agent' : ''}
 - ${config.useRandomDelay ? 'Adds randomized delays to mimic human behavior' : ''}
 - ${config.includeDisclaimer ? 'Includes legal disclaimer' : ''}
 
@@ -68,4 +75,3 @@ MIT
 module.exports = {
     generateReadme
 };
-

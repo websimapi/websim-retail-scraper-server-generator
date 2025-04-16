@@ -1,5 +1,12 @@
-// Package.json generator module
+/**
+ * Package.json generator
+ */
 
+/**
+ * Generate package.json content
+ * @param {Object} config - Configuration options
+ * @returns {string} - Generated package.json content
+ */
 function generatePackageJson(config) {
     let dependencies = {
         "express": "^4.18.2",

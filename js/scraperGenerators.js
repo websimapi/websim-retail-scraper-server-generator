@@ -1,6 +1,7 @@
 /**
  * Functions for generating retail website scrapers
  */
+const { generateScraperHeader, generateUserAgentSetup, generateRandomDelay } = require('./utils.js');
 
 // Generate the appropriate scraper code based on the target
 function generateScraperFile(target, config) {
@@ -389,3 +390,7 @@ function generateRandomDelay(config) {
     }
     return '// Random delay disabled';
 }
+
+module.exports = {
+    generateScraperFile
+};

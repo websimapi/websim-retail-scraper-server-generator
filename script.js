@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const userAgentCheckbox = document.getElementById('userAgent');
     const rateLimitCheckbox = document.getElementById('rateLimit');
     const randomDelayCheckbox = document.getElementById('randomDelay');
-    const disclaimerCheckbox = document.getElementById('disclaimer');
+    const disclaimerCheckbox = document.getElementById('disclaimerCheckbox');
     
     let serverPackage = null;
 
@@ -45,6 +45,8 @@ document.addEventListener('DOMContentLoaded', () => {
     generateBtn.addEventListener('click', async () => {
         try {
             updatePreview();
+            // Import the generator function dynamically to avoid loading all the code until needed
+            const { generateServerPackage } = await import('./js/codeGenerator.js');
             serverPackage = await generateServerPackage(getConfiguration());
             downloadBtn.disabled = false;
         } catch (error) {
@@ -72,5 +74,3 @@ document.addEventListener('DOMContentLoaded', () => {
     // Initialize with default preview
     updatePreview();
 });
-
-// removed functions
