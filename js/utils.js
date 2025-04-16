@@ -78,10 +78,9 @@ function generateRandomDelay(config) {
     return '// Random delay disabled';
 }
 
-export { 
-    generateServerCodePreview,
-    getEthicalMeasuresString,
-    generateScraperHeader,
-    generateUserAgentSetup,
-    generateRandomDelay
-};
+// Make these functions available in the global scope
+window.generateServerCodePreview = generateServerCodePreview;
+window.getEthicalMeasuresString = getEthicalMeasuresString;
+window.generateScraperHeader = generateScraperHeader;
+window.generateUserAgentSetup = generateUserAgentSetup;
+window.generateRandomDelay = generateRandomDelay;

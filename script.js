@@ -43,7 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Update code preview based on current configuration
         function updatePreview() {
             const config = getConfiguration();
-            const preview = generateServerCodePreview(config);
+            const preview = window.generateServerCodePreview(config);
             codePreview.textContent = preview;
         }
 
