@@ -1,7 +1,7 @@
 /**
  * Functions for generating retail website scrapers
  */
-import { generateScraperHeader, generateUserAgentSetup } from './utils.js';
+const { generateScraperHeader, generateUserAgentSetup } = require('./utils.js');
 
 // Generate the appropriate scraper code based on the target
 function generateScraperFile(target, config) {
@@ -401,4 +401,4 @@ module.exports = {
 
 }
 
-export { generateScraperFile };
+module.exports = { generateScraperFile };

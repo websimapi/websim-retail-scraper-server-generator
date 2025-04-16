@@ -16,10 +16,12 @@ document.addEventListener('DOMContentLoaded', () => {
     
     let serverPackage = null;
 
-    // Import utilities
-    import('./js/utils.js').then(module => {
-        const { generateServerCodePreview } = module;
-        
+    // Load utility functions
+    const script = document.createElement('script');
+    script.src = './js/utils.js';
+    document.head.appendChild(script);
+    
+    script.onload = () => {
         // Get configuration from form inputs
         function getConfiguration() {
             const selectedTargets = Array.from(targetCheckboxes)
@@ -77,7 +79,5 @@ document.addEventListener('DOMContentLoaded', () => {
         
         // Initialize with default preview
         updatePreview();
-    }).catch(error => {
-        console.error('Error loading utils module:', error);
-    });
+    };
 });

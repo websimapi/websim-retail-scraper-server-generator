@@ -4,11 +4,11 @@
  */
 
 // Import specialized generators
-import { generatePackageJson } from './generators/packageGenerator.js';
-import { generateServerJs } from './generators/serverGenerator.js';
-import { generateReadme } from './generators/readmeGenerator.js';
-import { generateCacheUtility, generateBrowserUtility } from './generators/utilityGenerators.js';
-import { generateScraperFile } from './scraperGenerators.js';
+const { generatePackageJson } = require('./generators/packageGenerator.js');
+const { generateServerJs } = require('./generators/serverGenerator.js');
+const { generateReadme } = require('./generators/readmeGenerator.js');
+const { generateCacheUtility, generateBrowserUtility } = require('./generators/utilityGenerators.js');
+const { generateScraperFile } = require('./scraperGenerators.js');
 
 /**
  * Main function to generate the server package
@@ -41,4 +41,4 @@ async function generateServerPackage(config) {
 }
 
 // Export needed functions
-export { generateServerPackage };
+module.exports = { generateServerPackage };

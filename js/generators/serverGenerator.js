@@ -146,4 +146,4 @@ process.on('SIGINT', async () => {
 });`;
 }
 
-export { generateServerJs };
+module.exports = { generateServerJs };
