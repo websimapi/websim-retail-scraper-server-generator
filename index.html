@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retail Scraper Server Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Retail Scraper Server Generator</h1>
+            <p>Create a NodeJS server for ethically scraping retail websites</p>
+        </header>
+
+        <main>
+            <div class="config-section">
+                <h2>Configure Your Scraper</h2>
+                
+                <div class="form-group">
+                    <label for="targetSites">Target Websites:</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" name="targets" value="heb" checked> H-E-B</label>
+                        <label><input type="checkbox" name="targets" value="walmart"> Walmart</label>
+                        <label><input type="checkbox" name="targets" value="amazon"> Amazon</label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="scrapingTech">Scraping Technology:</label>
+                    <select id="scrapingTech">
+                        <option value="playwright">Playwright (Recommended)</option>
+                        <option value="puppeteer">Puppeteer</option>
+                        <option value="selenium">Selenium</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="caching">Caching Duration:</label>
+                    <select id="caching">
+                        <option value="15">15 minutes</option>
+                        <option value="30">30 minutes</option>
+                        <option value="60">1 hour</option>
+                        <option value="240">4 hours</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="port">Server Port:</label>
+                    <input type="number" id="port" value="3000" min="1024" max="65535">
+                </div>
+
+                <div class="form-group">
+                    <label for="ethical">Ethical Guardrails:</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" id="userAgent" checked> Use transparent User-Agent</label>
+                        <label><input type="checkbox" id="rateLimit" checked> Rate limiting (5s between requests)</label>
+                        <label><input type="checkbox" id="randomDelay" checked> Add randomized delays</label>
+                        <label><input type="checkbox" id="disclaimer" checked> Include legal disclaimer</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="preview-section">
+                <h2>Server Preview</h2>
+                <div class="code-preview">
+                    <pre id="codePreview">// Loading preview...</pre>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button id="generateBtn">Generate Server Package</button>
+                <button id="downloadBtn" disabled>Download ZIP</button>
+            </div>
+
+            <div class="info-section">
+                <h2>About This Tool</h2>
+                <p>This tool generates a ready-to-use Node.js server that ethically scrapes retail websites for product information.</p>
+                <p>The generated server includes:</p>
+                <ul>
+                    <li>Browser automation with anti-detection measures</li>
+                    <li>API endpoints for product searches</li>
+                    <li>Caching to reduce load on target websites</li>
+                    <li>Rate limiting and ethical access patterns</li>
+                    <li>Complete documentation for setup and usage</li>
+                </ul>
+                <p><strong>Note:</strong> Always use web scraping responsibly and respect the terms of service of the websites you access.</p>
+            </div>
+        </main>
+
+        <footer>
+            <p>This tool is for educational purposes only. Use responsibly.</p>
+        </footer>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <script src="script.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
+
