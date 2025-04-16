@@ -78,7 +78,7 @@ function generateRandomDelay(config) {
     return '// Random delay disabled';
 }
 
-module.exports = { 
+export { 
     generateServerCodePreview,
     getEthicalMeasuresString,
     generateScraperHeader,
