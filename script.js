@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const userAgentCheckbox = document.getElementById('userAgent');
     const rateLimitCheckbox = document.getElementById('rateLimit');
     const randomDelayCheckbox = document.getElementById('randomDelay');
-    const disclaimerCheckbox = document.getElementById('disclaimerCheckbox');
+    const disclaimerCheckbox = document.getElementById('disclaimer');
     
     let serverPackage = null;
 
